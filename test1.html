@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div.red.green {
+            background-color: red;
+            color:rgb(255, 255, 255);
+        }
+        p:hover{
+            color:yellow;
+        }
+        input:required{
+            background-color: red;
+
+        }
+    </style>
+</head>
+<body>
+    <input required type="tel"> </input>
+    <div class="red green">
+        This is green fonts red background
+        </div>
+        <div>
+        <p class="begin">1</p>
+        <p>2</p>
+        <p>3</p>
+        <p>4</p>
+        </div>
+    </div>
+    <div class="controllersDiv">
+    <input type="slider" min="0" max="100" value="10" style="color:rgb(226, 43, 43);background-color: brown;">
+    <input type="color" value="#ff0000">
+</div>
+    <script>
+        function h(e) {
+  console.log("User changed:", e.target.value);
+}
+
+document.querySelector(".controllersDiv").addEventListener("input", h);
+    </script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table button {
+            background-color: blueviolet;
+            font-size: 16px;
+            padding: 10px 20px;
+            border: solid, 3px, red;
+            border-radius: 8px;
+            margin: 5px;
+        }
+
+        .equal-button {
+            background-color: rgb(43, 226, 98);
+            font-size: 16px;
+            padding: 10px 196px;
+            border: solid, 3px, red;
+            border-radius: 8px;
+        }
+
+        #operands {
+            font-size: 24px;
+        }
+
+        #operands button {
+            background-color: rgb(43, 226, 98);
+            font-size: 16px;
+            padding: 10px 40px;
+            border: solid, 3px, red;
+            border-radius: 8px;
+            margin: 5px;
+        }
+
+        .zero-button {
+            background-color: blueviolet;
+            font-size: 16px;
+            padding: 10px 96px;
+            border: solid, 3px, red;
+            border-radius: 8px;
+        }
+
+        .equal-button {
+            background-color: rgb(43, 226, 98);
+            font-size: 16px;
+            padding: 10px 196px;
+            border: solid, 3px, red;
+            border-radius: 8px;
+        }
+
+        #render {
+            font-size: 16px;
+            margin-left: 20%;
+            background-color: #FFFFFF;
+            font-size: 16px;
+            width: 200px;
+            padding: 10px;
+            border: solid, 3px, red;
+            border-radius: 8px;
+        }
+
+        table {
+            display: inline-block;
+            vertical-align: top;
+            margin-right: 20px;
+            /* spacing between tables */
+        }
+    </style>
+</head>
+
+<body>
+    <div id="render">
+
+    </div>
+    <div>
+        <table style="margin-left: 20%;">
+
+            <tr>
+                <td><button id="1" onclick="WriteNumber(1)">1</button></td>
+                <td><button id="2" onclick="WriteNumber(2)">2</button></td>
+                <td><button id="3" onclick="WriteNumber(3)">3</button></td>
+            </tr>
+            <tr>
+                <td><button id="4" onclick="WriteNumber(4)">4</button></td>
+                <td><button id="5" onclick="WriteNumber(5)">5</button></td>
+                <td><button id="6" onclick="WriteNumber(6)">6</button></td>
+            </tr>
+            <tr>
+                <td><button id="7" onclick="WriteNumber(7)">7</button></td>
+                <td><button id="8" onclick="WriteNumber(8)">8</button></td>
+                <td><button id="9" onclick="WriteNumber(9)">9</button></td>
+            </tr>
+    </div>
+    <tr>
+        <td colspan="3"><button class="zero-button" onclick="WriteNumber(0)">0</button></td>
+    </tr>
+    </table>
+    <!-- the table of the opration keys -->
+    <table id="operands">
+
+        <tr>
+            <td><button onclick="Plus()">+</button></td>
+            <td><button onclick="Minus()">-</button></td>
+
+        </tr>
+        <tr>
+            <td><button onclick="Multiply()">*</button></td>
+            <td><button onclick="Divide()">/</button></td>
+
+        </tr>
+
+        <tr>
+            <td colspan="2"><button class="equal-button" style="background-color: rgb(43, 226, 98); font-size: 16px;
+            padding: 10px 96px; border: solid, 3px, red;  border-radius: 8px;" onclick="Equal()">=</button></td>
+        </tr>
+        <tr>
+            <td colspan="2"><button class="equal-button" style="background-color: rgb(43, 226, 98); font-size: 16px;
+            padding: 10px 75px; border: solid, 3px, red;  border-radius: 8px;" onclick="Initilize_all()">CLEAR</button>
+            </td>
+        </tr>
+    </table>
+    </div>
+    <div id="first_argument_value"></div>
+    <div id="second_argument_value"></div>
+
+    <script>
+    // הגדרת המשתנים הגלובליים
+    const render = document.getElementById("render");
+    var first_argument;
+    var first_argument_value;
+    var second_argument_value;
+    var operand;
+    var new_operation;
+    var first_argument_last_digit;
+
+    Initilize_all();
+    function Initilize_all(){
+    first_argument = true;
+    first_argument_value = "0"; // keep as string
+    second_argument_value = "0"; // keep as string
+    operand = null;
+    new_operation = true;
+    first_argument_last_digit = false;
+    render.innerHTML = "0"; }
+
+        function WriteNumber(num) {
+            if (first_argument_last_digit){render.innerHTML=0} 
+            if (new_operation) { render.innerHTML = 0; new_operation = false; }
+            let old_num = render.innerHTML;
+            if (old_num.slice(0) == "0") { old_num = old_num.slice(1); } //clear first 0 if exist
+            render.innerHTML = old_num + num;
+            first_argument == true ? first_argument_value = render.innerHTML : second_argument_value = render.innerHTML;
+            first_argument_last_digit = false;
+            // document.getElementById("first_argument_value").innerHTML = first_argument_value;
+            // document.getElementById("second_argument_value").innerHTML = second_argument_value;
+        }
+
+        function Plus() {
+            operand = "+";
+            ChangeToSecond();
+        }
+
+        function Minus() {
+            operand = "-";
+            ChangeToSecond();
+        }
+
+        function Multiply() {
+            operand = "*";
+            ChangeToSecond();
+        }
+
+        function Divide() {
+            operand = "/";
+            ChangeToSecond();
+        }
+
+        function ChangeToSecond() {
+            first_argument = false;
+            first_argument_last_digit = true;
+        }
+        // helper: divide two BigInts and return decimal string with given precision
+        function bigDivide(a, b, precision = 20) {
+            if (b === 0n) return null; // indicate division by zero
+            const negative = (a < 0n) !== (b < 0n);
+            a = a < 0n ? -a : a;
+            b = b < 0n ? -b : b;
+            const intPart = a / b;
+            let rem = a % b;
+            let result = intPart.toString();
+            if (precision > 0 && rem !== 0n) {
+                result += ".";
+                for (let i = 0; i < precision && rem !== 0n; i++) {
+                    rem *= 10n;
+                    const digit = rem / b;
+                    result += digit.toString();
+                    rem = rem % b;
+                }
+                // trim trailing zeros
+                result = result.replace(/(\.[0-9]*?)0+$/,'$1');
+                // if all decimals became zero, remove dot
+                result = result.replace(/\.$/,'');
+            }
+            if (negative && result !== "0") result = "-" + result;
+            return result;
+        }
+
+        function Equal() {
+            try {
+                const a = BigInt(first_argument_value);
+                const b = BigInt(second_argument_value);
+                switch (operand) {
+                    case "+": render.innerHTML = (a + b).toString();
+                        break;
+                    case "-": render.innerHTML = (a - b).toString();
+                        break;
+                    case "*": render.innerHTML = (a * b).toString();
+                        break;
+                    case "/": {
+                        const div = bigDivide(a, b, 20);
+                        if (div === null) render.innerHTML = "Error: division by 0";
+                        else render.innerHTML = div;
+                        break;
+                    }
+                    default:
+                        render.innerHTML = first_argument_value;
+                }
+            } catch (e) {
+                // BigInt conversion failed (e.g., empty string)
+                render.innerHTML = "Error";
+            }
+            first_argument = true;
+            first_argument_value = render.innerHTML; // שמור את התוצאה כחוט
+            second_argument_value = "0";
+            new_operation = true;
+        }
+       
+
+    </script>
+
+</body>
+
+</html>
